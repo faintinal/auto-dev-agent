@@ -1,0 +1,13 @@
+{
+  "project_name": "minimal-python-app",
+  "packs": [],
+  "risk": {
+    "label": "核心计费精度风险",
+    "full_tier_paths": ["src/calculator.py"]
+  },
+  "gates": {
+    "custom_commands": {
+      "test": "python3 -m unittest discover -s tests -p 'test_*.py'"
+    }
+  }
+}

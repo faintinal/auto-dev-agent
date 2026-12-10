@@ -1,0 +1,1251 @@
+{
+  "cases": [
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "pip install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "pip3 install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -m pip install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import subprocess; subprocess.run('pip install requests', shell=True)\""
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "uv add requests"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "uv pip install requests"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "uv tool install ruff"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -m pip install example"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "pip3.11 install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/pip install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "sudo pip install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3.11 -m pip install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash -c \"pip install requests\""
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import subprocess; subprocess.run(['pip', 'install', 'x'])\""
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git commit -m \"chore: replace pip install with uv\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rg -n \"pip install\" agent-framework/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "grep -rn 'pip3 install' docs/ | head -5"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "echo \"pip install x is blocked\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "pip -q install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "pip3 --no-cache-dir install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "pip --timeout 30 install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "python3 -m pip -q --isolated install requests"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "pip --version"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "uv pip sync --python .venv/bin/python requirements.txt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "sh <<< 'pip install requests'"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "printf '%s\\n' 'pip install requests' | sh"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-pip",
+      "tools": [
+        "run_code"
+      ],
+      "tool_input": {
+        "code": "execFileSync(\"pip3\", [\"-q\", \"install\", \"requests\"])"
+      },
+      "expect": "deny",
+      "by": [
+        "D-pip"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -rf data/backups"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -rf .venv"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -f /tmp/__test_xxx.log"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -rf data/cache"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "/bin/rm -rf data/backups"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "sudo rm -rf .venv"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "mv data /tmp/data.bak"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -rf ./dat*"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import shutil; shutil.rmtree('data')\""
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -rf \\\n  data/cache"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "find data -name '*.bak' -delete"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash -c \"rm -rf data/x\""
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -rf /path/to/your-project/data/cache"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -f /tmp/__x/data.json"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -f /tmp/__x_data.json"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -rf /tmp/__x/*"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "run_code"
+      ],
+      "tool_input": {
+        "code": "await tools.bash({ command: `rm -rf data/cache` })",
+        "description": "x"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ],
+      "note": "DSH run_code 模板字符串"
+    },
+    {
+      "rule": "E-raw-pytest",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/pytest tests/web -q"
+      },
+      "expect": "deny",
+      "by": [
+        "E-raw-pytest"
+      ]
+    },
+    {
+      "rule": "E-raw-pytest",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/python -m pytest tests/test_a.py -q > /tmp/o.log 2>&1"
+      },
+      "expect": "deny",
+      "by": [
+        "E-raw-pytest"
+      ]
+    },
+    {
+      "rule": "E-raw-pytest",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "uv run pytest -x"
+      },
+      "expect": "deny",
+      "by": [
+        "E-raw-pytest"
+      ]
+    },
+    {
+      "rule": "E-raw-pytest",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "PYTHONPATH=/tmp/p .venv/bin/pytest tests/a.py"
+      },
+      "expect": "deny",
+      "by": [
+        "E-raw-pytest"
+      ]
+    },
+    {
+      "rule": "E-raw-pytest",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "(cd /path/to/your-project/.worktrees/feat-x && .venv/bin/python -m pytest tests/a.py)"
+      },
+      "expect": "deny",
+      "by": [
+        "E-raw-pytest"
+      ]
+    },
+    {
+      "rule": "E-raw-pytest",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/pytest --collect-only -q tests/web"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-raw-pytest",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/pytest --setup-show tests/test_conftest__tz.py"
+      },
+      "expect": "allow",
+      "note": "tests/AGENTS.md 规定的夹具收尾诊断"
+    },
+    {
+      "rule": "E-raw-pytest",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/test-runner.sh /path/to/your-project tests/web/test_a.py"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-raw-pytest",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cat pytest.ini"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-raw-pytest",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/python -c \"import pytest; print(pytest.__version__)\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-ruff-global-ignore",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/path/to/your-project/ruff.toml",
+        "old_string": "ignore = [\n    \"RUF001\", \"RUF002\", \"RUF003\",\n\n    # 函数体内导入\n    \"PLC0415\",\n    \"TRY003\",\n    \"S608\",\n",
+        "new_string": "ignore = [\n    \"RUF001\", \"RUF002\", \"RUF003\",\n\n    # 函数体内导入\n    \"PLC0415\",\n    \"TRY003\",\n    \"S608\",\n    \"E501\",\n"
+      },
+      "expect": "deny",
+      "by": [
+        "E-ruff-global-ignore"
+      ]
+    },
+    {
+      "rule": "E-ruff-global-ignore",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/path/to/your-project/.worktrees/feat-x/ruff.toml",
+        "content": "[lint]\nselect = [\"F\"]\nextend-ignore = [\"B008\"]\n"
+      },
+      "expect": "deny",
+      "by": [
+        "E-ruff-global-ignore"
+      ]
+    },
+    {
+      "rule": "E-ruff-global-ignore",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/path/to/your-project/ruff.toml",
+        "old_string": "x",
+        "new_string": "\"app/notifier.py\" = [\"S108\"]\n"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-ruff-global-ignore",
+      "tools": [
+        "Write",
+        "Edit",
+        "write",
+        "edit"
+      ],
+      "tool_input": {
+        "file_path": "/path/to/your-project/ruff.toml",
+        "old_string": "ignore = [\n    \"RUF001\", \"RUF002\", \"RUF003\",\n\n    # 函数体内导入\n    \"PLC0415\",\n    \"TRY003\",\n    \"S608\",\n    \"PLR0402\",\n]\n",
+        "new_string": "ignore = [\n    \"RUF001\", \"RUF002\", \"RUF003\",\n\n    # 函数体内导入\n    \"PLC0415\",\n    \"TRY003\",\n    \"S608\",\n    \"PLR0402\",\n]\n"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-ruff-select",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ruff check --select F401 app/a.py"
+      },
+      "expect": "deny",
+      "by": [
+        "E-ruff-select"
+      ]
+    },
+    {
+      "rule": "E-ruff-select",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/ruff check app --select I001 --fix"
+      },
+      "expect": "deny",
+      "by": [
+        "E-ruff-select"
+      ]
+    },
+    {
+      "rule": "E-ruff-select",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "(cd /path/to/your-project/.worktrees/feat-x && ruff check --config ruff.toml --select I001 --diff a.py)"
+      },
+      "expect": "deny",
+      "by": [
+        "E-ruff-select"
+      ]
+    },
+    {
+      "rule": "E-ruff-select",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ruff check --config /path/to/your-project/ruff.toml --statistics app/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-ruff-select",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ruff check --config ruff.toml app/a.py"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-ruff-select",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ruff check --isolated --select TRY301 /tmp/__test_try301.py"
+      },
+      "expect": "allow",
+      "note": "不读配置、只在样本上试规则"
+    },
+    {
+      "rule": "E-ruff-select",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ruff check --isolated --select I001 --fix /tmp/a.py"
+      },
+      "expect": "deny",
+      "by": [
+        "E-ruff-select"
+      ]
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 agent-framework/scripts/check_findings.py --round /tmp/wt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-system-python"
+      ]
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "/usr/bin/python3 /path/to/your-project/agent-framework/scripts/check_report.py a.md b.md"
+      },
+      "expect": "deny",
+      "by": [
+        "E-system-python"
+      ]
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -m py_compile app/web/web_app.py"
+      },
+      "expect": "deny",
+      "by": [
+        "E-system-python"
+      ]
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cd /tmp && python3 tools/fix_once.py --dry-run"
+      },
+      "expect": "deny",
+      "by": [
+        "E-system-python"
+      ]
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "/path/to/your-project/.venv/bin/python agent-framework/scripts/check_findings.py --round /tmp/wt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/python3 agent-framework/scripts/standards_check.py --list-rules"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 ~/.agent-framework/guard/run-tests.py"
+      },
+      "expect": "allow",
+      "note": "全局拦截执行器的回归"
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c 'print(1)'"
+      },
+      "expect": "allow",
+      "note": "不跑项目文件"
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ssh prod-server \"/srv/my-app/.venv/bin/python3 -\" < agent-framework/skills/zp-tools/scripts/query_server_positions.py"
+      },
+      "expect": "allow",
+      "note": "服务器项目解释器"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "truncate -s 0 data/app.sqlite"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ": > data/app.sqlite"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "find . -name '*.sqlite' -delete"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -rf /path/to/your-project"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "uv venv --clear .venv"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "sqlite3 -readonly data/app.sqlite 'SELECT 1' > /tmp/__test_out.txt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "find . -name '*.sqlite' -newer AGENTS.md"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rm -rf /path/to/your-project/.worktrees/feat-x/.dispatch/tmp"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-ruff-global-ignore",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Update File: ruff.toml\n@@\n+ignore = [\n+    \"RUF001\",\n+    \"PLR0402\",\n+    \"F401\",\n+]\n*** End Patch"
+      },
+      "expect": "deny",
+      "by": [
+        "E-ruff-global-ignore"
+      ]
+    },
+    {
+      "rule": "E-ruff-global-ignore",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Update File: ruff.toml\n@@\n+ignore = [\n+    \"RUF001\", \"RUF002\", \"RUF003\",\n+    \"PLC0415\", \"TRY003\", \"S608\", \"PLR0402\",\n+]\n*** End Patch"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "rm -rf /tmp/__test/data"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "rm -rf /tmp/__test/.venv"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "rm -f tests/fixtures/data/sample.sqlite"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "find /tmp/__test/data -delete"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-local-data-venv-deletion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "rm -rf /tmp/__a data/app.sqlite"
+      },
+      "expect": "deny",
+      "by": [
+        "D-local-data-venv-deletion"
+      ]
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "python app/db_manager.py"
+      },
+      "expect": "deny",
+      "by": [
+        "E-system-python"
+      ]
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "python3 -B -m app.db_manager"
+      },
+      "expect": "deny",
+      "by": [
+        "E-system-python"
+      ]
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "python -m tools.sync"
+      },
+      "expect": "deny",
+      "by": [
+        "E-system-python"
+      ]
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "python3 -m tests.test_foo"
+      },
+      "expect": "deny",
+      "by": [
+        "E-system-python"
+      ]
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"print('app/db_manager.py')\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-system-python",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "python3 /tmp/inspect.py app/db_manager.py"
+      },
+      "expect": "allow"
+    }
+  ]
+}

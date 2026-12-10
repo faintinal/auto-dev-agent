@@ -1,0 +1,4211 @@
+{
+  "cases": [
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "Write",
+        "Edit",
+        "write",
+        "edit"
+      ],
+      "tool_input": {
+        "file_path": "app/xxx.py",
+        "content": "print(\"你好”世界\")"
+      },
+      "expect": "deny",
+      "by": [
+        "E-curly-quotes"
+      ]
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "Write",
+        "Edit",
+        "write",
+        "edit"
+      ],
+      "tool_input": {
+        "file_path": "app/xxx.py",
+        "old_string": "old”text",
+        "new_string": "new text"
+      },
+      "expect": "allow",
+      "note": "Edit 只看新内容：被替换的原文里有弯引号放行"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "Write",
+        "Edit",
+        "write",
+        "edit"
+      ],
+      "tool_input": {
+        "file_path": "app/xxx.py",
+        "new_string": "result = f“{x}”"
+      },
+      "expect": "deny",
+      "by": [
+        "E-curly-quotes"
+      ]
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "Write",
+        "Edit",
+        "write",
+        "edit"
+      ],
+      "tool_input": {
+        "file_path": "app/xxx.py",
+        "content": "print(\"ok\")"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "Write",
+        "Edit",
+        "write",
+        "edit"
+      ],
+      "tool_input": {
+        "file_path": "app/xxx.md",
+        "content": "你好”世界"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "Write",
+        "Edit",
+        "write",
+        "edit"
+      ],
+      "tool_input": {
+        "file_path": "app/xxx.py",
+        "old_string": "a",
+        "new_string": "b"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "Write",
+        "write"
+      ],
+      "tool_input": {
+        "file_path": "app/x.py",
+        "content": "a = “hello”"
+      },
+      "expect": "deny",
+      "by": [
+        "E-curly-quotes"
+      ],
+      "note": "整文件写入路径"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "MultiEdit"
+      ],
+      "tool_input": {
+        "file_path": "app/x.py",
+        "edits": [
+          {
+            "old_string": "a",
+            "new_string": "a = “hello”"
+          }
+        ]
+      },
+      "expect": "deny",
+      "by": [
+        "E-curly-quotes"
+      ],
+      "note": "批量编辑路径"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Update File: app/x.py\n+a = “hello”\n*** End Patch"
+      },
+      "expect": "deny",
+      "by": [
+        "E-curly-quotes"
+      ],
+      "note": "补丁路径"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Update File: docs/x.md\n+a = “hello”\n*** End Patch"
+      },
+      "expect": "allow",
+      "note": "补丁路径：非 Python 文件放行"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Update File: app/example.py\n@@\n+value = “bad”\n"
+      },
+      "expect": "deny",
+      "by": [
+        "E-curly-quotes"
+      ],
+      "note": "补丁无 Begin/End 包裹的形态"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Update File: AGENTS.md\n@@\n+“说明”\n"
+      },
+      "expect": "allow",
+      "note": "文档文件里的弯引号放行"
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "echo ===; git status"
+      },
+      "expect": "deny",
+      "by": [
+        "E-zsh-expansion"
+      ]
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git status && echo ===== && git log -1"
+      },
+      "expect": "deny",
+      "by": [
+        "E-zsh-expansion"
+      ]
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git show \"$B:app/web/AGENTS.md\" > /tmp/__test_x.md"
+      },
+      "expect": "deny",
+      "by": [
+        "E-zsh-expansion"
+      ]
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "echo '---'; git status"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "echo \"=== x\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git show \"${B}:app/web/AGENTS.md\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "export PATH=\"$PATH:/usr/local/bin\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git reset --hard HEAD~1"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout -- app/web/web_app.py"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git stash"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git status"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git diff --stat"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git reset --hard HEAD"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /tmp/x reset --hard HEAD"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git stash list"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git stash show -p stash@{0}"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "grep -rn \"git stash\" agent-framework/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rg -n \"git reset --hard\" docs/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git restore --staged app/x.py"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout main"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout -b feat-x"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git restore app/x.py"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout HEAD -- app/x.py"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git clean -fd"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git stash pop"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git status && git reset --hard HEAD~1"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout ."
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout HEAD~1 -- app/x.py"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout HEAD app/x.py"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git restore --staged --worktree app/x.py"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git restore -SW app/x.py"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git restore -s HEAD~1 app/x.py"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git switch -f main"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git switch --discard-changes main"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git clean -xdf"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git clean -d -f"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git clean --force"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -c clean.requireForce=false clean -d"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git --no-pager reset --hard HEAD"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "/usr/bin/git reset --hard"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cd /tmp/x && (git stash)"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash -c 'git reset --hard'"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "eval \"git checkout -- .\""
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "if true; then git reset --hard; fi"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "timeout 30 git clean -fd"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "GIT_DIR=/tmp/x/.git git reset --hard"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "sudo git checkout -- app/x.py"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout -b feat-x origin/main"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout main 2>&1"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git clean -n"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git log --grep \"reset --hard\" --oneline"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git commit -m \"doc: git checkout -- . is blocked\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rg -n 'git restore|git clean' agent-framework/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ssh prod-server 'echo $HOME:a'"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "sed -n 's/$x:h/y/p' /tmp/__x.txt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ssh prod-server \"ls $D:h\""
+      },
+      "expect": "deny",
+      "by": [
+        "E-zsh-expansion"
+      ]
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "MultiEdit"
+      ],
+      "tool_input": {
+        "file_path": "app/x.py",
+        "edits": [
+          {
+            "old_string": "a = “hello”",
+            "new_string": "a = 'hello'"
+          }
+        ]
+      },
+      "expect": "allow",
+      "note": "批量编辑只看新内容"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git reset --merge HEAD~1"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git reset --keep HEAD~1"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git worktree remove --force .worktrees/feat-x"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git branch -D feat-x"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /tmp/__test_repo checkout app/web/web_app.py"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Monitor"
+      ],
+      "tool_input": {
+        "command": "git reset --hard HEAD~1"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git worktree remove .worktrees/feat-x"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git branch -d feat-x"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout -b fix-web_app.py-layout"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "echo -n ==="
+      },
+      "expect": "deny",
+      "by": [
+        "E-zsh-expansion"
+      ]
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "echo -e ==="
+      },
+      "expect": "deny",
+      "by": [
+        "E-zsh-expansion"
+      ]
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "echo \"$p：done\""
+      },
+      "expect": "deny",
+      "by": [
+        "E-zsh-expansion"
+      ]
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "echo \"$x中文\""
+      },
+      "expect": "deny",
+      "by": [
+        "E-zsh-expansion"
+      ]
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "echo -n '==='"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "echo \"${p}：done\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-zsh-expansion",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "echo '$p：done'"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash <<< \"git reset --hard HEAD~1\""
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash <<< \"git status\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "echo \"git reset --hard HEAD~1\" | bash"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "echo \"git status\" | zsh"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "run_code"
+      ],
+      "tool_input": {
+        "code": "spawnSync(\"git\", [\"reset\", \"--hard\", \"HEAD~1\"])"
+      },
+      "expect": "deny",
+      "by": [
+        "D-git-revert"
+      ]
+    },
+    {
+      "rule": "D-git-revert",
+      "tools": [
+        "run_code"
+      ],
+      "tool_input": {
+        "code": "spawnSync(\"git\", [\"status\"])"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Update File: docs/readme.md\n+“说明”\n*** Update File: app/a.py\n+x = “bad”\n*** End Patch"
+      },
+      "expect": "deny",
+      "by": [
+        "E-curly-quotes"
+      ],
+      "note": "多文件补丁按文件头分别检查"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Update File: docs/tmp.txt\n*** Move to: app/new.py\n+x = “bad”\n*** End Patch"
+      },
+      "expect": "deny",
+      "by": [
+        "E-curly-quotes"
+      ],
+      "note": "补丁 Move to 到 .py 生效"
+    },
+    {
+      "rule": "E-curly-quotes",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Update File: app/a.py\n-x = “old”\n+x = 'new'\n*** End Patch"
+      },
+      "expect": "allow",
+      "note": "补丁删弯引号放行"
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rsync -avz app/ prod-server:/srv/my-app/app/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rsync -avz --delete app/ root@203.0.113.10:/srv/my-app/app/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rsync -avz tools/foo.py prod-server:/srv/my-app/tools/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rsync -avz app/ /tmp/backup/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cat x | rsync -avz app/ prod-server:/srv/my-app/app/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "sudo rsync -avz app/ prod-server:/srv/my-app/app/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "grep -R 'rsync' agent-framework/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash 项目受控上传脚本 foo.py"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ls -la agent-framework | grep rsync"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "scp app/web/web_app.py prod-server:/srv/my-app/app/web/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "scp -P 2222 /tmp/a.txt root@other-host:/tmp/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "sudo scp /tmp/a.txt prod-server:/tmp/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "grep -R 'scp' agent-framework/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git push origin main"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git push --set-upstream origin feat"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /tmp/x push origin main"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git --git-dir=/tmp/x/.git push"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git status"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git log --oneline -5"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git log --oneline -C app/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import subprocess; subprocess.run(['rsync', '-avz', 'app/', 'prod-server:/srv/my-app/app/'])\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import os; os.system('scp app/x.py prod-server:/srv/my-app/app/')\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import subprocess; subprocess.run(['ls', '-l'])\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import os; os.system('git push origin main')\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import os; os.system('git status')\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cd app && rsync -az . prod-server:/srv/my-app/app/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cat x | rsync -az . prod-server:/root/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "scp tool.py prod-server:/srv/my-app/tools/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "sudo scp tool.py prod-server:/srv/my-app/tools/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git add -A && git push origin main"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import subprocess; subprocess.run(['rsync','x','y'])\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import subprocess; subprocess.run(['git','push'])\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "sudo python3 -c \"import subprocess; subprocess.run(['git','push'])\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "sftp prod-server"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ls && sftp -b batch.txt prod-server"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "grep -rn \"sftp\" agent-framework/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import subprocess; subprocess.run(['sftp', 'prod-server'])\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "E-auto-memory",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/home/dev/.claude/projects/-Users-edy-python-dev-Struct-signals/memory/some-feedback.md",
+        "content": "---\nname: x\n---\nbody"
+      },
+      "expect": "deny",
+      "by": [
+        "E-auto-memory"
+      ]
+    },
+    {
+      "rule": "E-auto-memory",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/home/dev/.claude/projects/-Users-edy-python-dev-Struct-signals/memory/MEMORY.md",
+        "old_string": "- [a](a.md)",
+        "new_string": ""
+      },
+      "expect": "deny",
+      "by": [
+        "E-auto-memory"
+      ]
+    },
+    {
+      "rule": "E-auto-memory",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/home/dev/.claude/projects/-Users-edy-python-dev-Struct-signals--worktrees-feat-2026-09-28-tech-debt-batch7/memory/x.md",
+        "content": "x"
+      },
+      "expect": "deny",
+      "by": [
+        "E-auto-memory"
+      ]
+    },
+    {
+      "rule": "E-auto-memory",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/path/to/your-project/lessons/collaboration-lessons.md",
+        "content": "### 2026-09-28：x"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-auto-memory",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/home/dev/.claude/projects/-Users-edy-internal-bi/memory/feedback_language.md",
+        "content": "x"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-auto-memory",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/home/dev/.claude/projects/-Users-edy-python-dev-Struct-signals/3b7f58b6/tool-results/x.txt",
+        "content": "x"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cd app && rg -n \"datetime.now\" --type py | wc -l"
+      },
+      "expect": "deny",
+      "by": [
+        "E-stdin-wait"
+      ]
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rg -n 'pattern'"
+      },
+      "expect": "deny",
+      "by": [
+        "E-stdin-wait"
+      ]
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cat >> lessons/x.md 2>/dev/null"
+      },
+      "expect": "deny",
+      "by": [
+        "E-stdin-wait"
+      ]
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ": > /tmp/x && cat > f"
+      },
+      "expect": "deny",
+      "by": [
+        "E-stdin-wait"
+      ]
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rg -n \"pattern\" app/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rg -n \"pattern\" ."
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rg -n \"pattern\" --type py app"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git diff | rg \"pattern\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cat > f <<'EOF'\nx\nEOF"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cat a.txt > b.txt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "grep -rn 'cat >> f' agent-framework/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git --no-pager push"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "GIT_SSH_COMMAND=ssh git push"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "env GIT_TRACE=1 git push"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "/usr/bin/git push"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "(cd /tmp/x && git push)"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash -c \"git push origin main\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "zsh -lc 'git push'"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "eval \"git push\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "timeout 60 git push"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "time git push"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "if true; then git push; fi"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "echo $(git push)"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git config alias.pu push"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git config --global alias.p '!git push'"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -c alias.p=push p"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "xargs -I{} git push < /dev/null"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "true && { git push; }"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ssh prod-server \"cd /srv/my-app && git push\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git commit -m \"fix: no git push here\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git log --grep \"push\" --oneline"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git log --grep=\"push|reboot\" --oneline"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "rg -n \"git push|rsync\" agent-framework/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git grep -n \"x|git push\" -- app/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git config --get remote.origin.pushurl"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "/usr/bin/rsync -az app/ prod-server:/srv/my-app/app/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash -c \"scp a.py prod-server:/tmp/\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "timeout 30 rsync a b"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "(rsync -az a/ b/)"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "if true; then scp a prod-server:/tmp/; fi"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "eval \"sftp prod-server\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "RSYNC_RSH=ssh rsync -az a/ prod-server:/tmp/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "scp a root@203.0.113.10:/tmp/"
+      },
+      "expect": "deny",
+      "by": [
+        "C-file-transfer"
+      ]
+    },
+    {
+      "rule": "C-file-transfer",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "grep -rn \"rsync|scp\" agent-framework/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 - <<'EOF'\nimport subprocess as s\ns.run(['git', 'push'])\nEOF"
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "node -e \"require('child_process').execSync('git push origin main')\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import subprocess as s; s.check_call(['rsync', '-az', 'a', 'b'])\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/python -c \"import os; os.system('scp a prod-server:/tmp/')\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import subprocess; subprocess.run(['git', '-C', '/tmp/x', 'push'])\""
+      },
+      "expect": "deny",
+      "by": [
+        "C-python-bypass"
+      ]
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"import subprocess; print(subprocess.run(['git', 'status']))\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-python-bypass",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "node -e \"console.log('git push')\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "mcp__terminal__run_in_terminal"
+      ],
+      "tool_input": {
+        "command": "git push origin main"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ],
+      "note": "Claude Code 终端面板工具"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "run_code"
+      ],
+      "tool_input": {
+        "code": "const r = await tools.bash({command: \"git push origin main\"});",
+        "description": "x"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ],
+      "note": "DSH run_code 里嵌的命令"
+    },
+    {
+      "rule": "E-stderr-swallow-echo",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ls /tmp/x.log 2>/dev/null || echo \"没找到\""
+      },
+      "expect": "deny",
+      "by": [
+        "E-stderr-swallow-echo"
+      ]
+    },
+    {
+      "rule": "E-stderr-swallow-echo",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ssh prod-server \"grep -n WEB_PORT /srv/my-app/.env 2>/dev/null || echo none\""
+      },
+      "expect": "deny",
+      "by": [
+        "E-stderr-swallow-echo"
+      ],
+      "note": "ssh 远端同样拦"
+    },
+    {
+      "rule": "E-stderr-swallow-echo",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ls /tmp/x.log || echo \"没找到\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stderr-swallow-echo",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "grep -rn \"2>/dev/null || echo\" agent-framework/"
+      },
+      "expect": "allow",
+      "note": "搜索命令引号里的内容不算"
+    },
+    {
+      "rule": "E-stderr-swallow-echo",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ls /tmp/x.log 2>/dev/null; echo done"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/lint-gate.sh /path/to/your-project 2>&1 | tail -20"
+      },
+      "expect": "deny",
+      "by": [
+        "E-checker-pipe"
+      ]
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/python agent-framework/scripts/standards_check.py . --files app/x.py | head"
+      },
+      "expect": "deny",
+      "by": [
+        "E-checker-pipe"
+      ]
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "python3 agent-framework/scripts/check_acceptance.py a.md --wt . | tail -3"
+      },
+      "expect": "deny",
+      "by": [
+        "E-checker-pipe"
+      ]
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash ${S}/test-runner.sh ${W} | tail -5"
+      },
+      "expect": "deny",
+      "by": [
+        "E-checker-pipe"
+      ]
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "set -o pipefail; bash agent-framework/scripts/lint-gate.sh . 2>&1 | tail -20"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/lint-gate.sh . > /tmp/lint.log 2>&1; echo \"rc=$?\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "grep -E \"^#\" ${M}/agent-framework/scripts/dispatch-check.sh | head -40"
+      },
+      "expect": "allow",
+      "note": "检查器只是 grep 的参数"
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/test-runner.sh . || echo failed"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/dispatch-check.sh /tmp/wt --expect-in 'def f(x: float | None) -> float'"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/dispatch-check.sh /tmp/wt --expect-in \"a | b\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/dispatch-check.sh /tmp/wt --expect-in 'a | b' | tail -3"
+      },
+      "expect": "deny",
+      "by": [
+        "E-checker-pipe"
+      ]
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "pytest -k 'a or b' tests/ | tail"
+      },
+      "expect": "deny",
+      "by": [
+        "E-checker-pipe"
+      ]
+    },
+    {
+      "rule": "E-dispatch-shell-bg",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/dispatch-dsh.sh .worktrees/x task.md > /tmp/d.log 2>&1 &"
+      },
+      "expect": "deny",
+      "by": [
+        "E-dispatch-shell-bg"
+      ]
+    },
+    {
+      "rule": "E-dispatch-shell-bg",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "nohup bash agent-framework/scripts/dispatch-manager.sh .worktrees/x t.md &"
+      },
+      "expect": "deny",
+      "by": [
+        "E-dispatch-shell-bg"
+      ]
+    },
+    {
+      "rule": "E-dispatch-shell-bg",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/dispatch-dsh.sh .worktrees/x a.md & bash agent-framework/scripts/dispatch-dsh.sh .worktrees/x b.md & wait"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-dispatch-shell-bg",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/dispatch-dsh.sh .worktrees/x a.md > /tmp/d.log 2>&1"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-dispatch-shell-bg",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/dispatch-dsh.sh .worktrees/x a.md && echo ok"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-decision-record-main",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/path/to/your-project/delivery-records/decisions/2026-10-16-x-decisions.md",
+        "content": "# x"
+      },
+      "expect": "deny",
+      "by": [
+        "E-decision-record-main"
+      ]
+    },
+    {
+      "rule": "E-decision-record-main",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "delivery-records/decisions/2026-10-16-x-decisions.md",
+        "old_string": "a",
+        "new_string": "b"
+      },
+      "expect": "deny",
+      "by": [
+        "E-decision-record-main"
+      ]
+    },
+    {
+      "rule": "E-decision-record-main",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/path/to/your-project/.worktrees/feat-x/delivery-records/decisions/2026-10-16-x-decisions.md",
+        "content": "# x"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-decision-record-main",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/tmp/__test_cm/delivery-records/decisions/x.md",
+        "content": "# x"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-git-amend",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git commit --amend -F /tmp/msg.txt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-amend"
+      ]
+    },
+    {
+      "rule": "E-git-amend",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /path/to/your-project/.worktrees/feat-x commit -q --amend --no-edit"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-amend"
+      ]
+    },
+    {
+      "rule": "E-git-amend",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git commit -F /tmp/msg.txt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-git-amend",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git commit -m \"说明里写到 --amend 不算\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git add -A"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-add-all-main"
+      ]
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git add . && git commit -F /tmp/m.txt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-add-all-main"
+      ]
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /path/to/your-project add --all"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-add-all-main"
+      ]
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /path/to/your-project/.worktrees/feat-x add -A"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "(cd .worktrees/feat-x && git add -A)"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /tmp/__test_repo add -A"
+      },
+      "expect": "allow",
+      "note": "临时仓库"
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git add app/a.py; git commit -F /tmp/m.txt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-commit-chain-split"
+      ]
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git add app/a.py\ngit commit -F /tmp/m.txt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-commit-chain-split"
+      ]
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git add app/a.py && git commit -F /tmp/m.txt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-cd-worktree",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cd /path/to/your-project/.worktrees/feat-x"
+      },
+      "expect": "deny",
+      "by": [
+        "E-cd-worktree"
+      ]
+    },
+    {
+      "rule": "E-cd-worktree",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cd .worktrees/feat-x/app"
+      },
+      "expect": "deny",
+      "by": [
+        "E-cd-worktree"
+      ]
+    },
+    {
+      "rule": "E-cd-worktree",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "(cd .worktrees/feat-x && git status --short)"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-cd-worktree",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "cd /path/to/your-project"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout feat-x"
+      },
+      "expect": "deny",
+      "by": [
+        "E-root-branch-switch"
+      ]
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git switch feat-y"
+      },
+      "expect": "deny",
+      "by": [
+        "E-root-branch-switch"
+      ]
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git switch -c feat-y"
+      },
+      "expect": "allow",
+      "note": "新建分支形态放行: 全局语料把 git checkout -b 定为放行"
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /path/to/your-project checkout HEAD~1"
+      },
+      "expect": "deny",
+      "by": [
+        "E-root-branch-switch"
+      ]
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout -"
+      },
+      "expect": "deny",
+      "by": [
+        "E-root-branch-switch"
+      ]
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout app/notifier.py"
+      },
+      "expect": "deny",
+      "by": [
+        "E-root-branch-switch"
+      ],
+      "note": "单个参数分不出分支还是文件, 丢弃文件改动同样不该做"
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git switch main"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /path/to/your-project/.worktrees/feat-x switch feat-x"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /tmp/__test_cm checkout -q -b feat"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout main"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-git-theirs",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git checkout --theirs app/a.py"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-theirs"
+      ]
+    },
+    {
+      "rule": "E-git-theirs",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git merge -X theirs feat-x"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-theirs"
+      ]
+    },
+    {
+      "rule": "E-git-theirs",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git -C /path/to/your-project/.worktrees/feat-x rebase --strategy-option=theirs main"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-theirs"
+      ]
+    },
+    {
+      "rule": "E-git-theirs",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "git merge --ff-only feat-x"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-iconv-exit-code",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "iconv -f UTF-8 -t UTF-8 /tmp/a.py > /dev/null; echo done"
+      },
+      "expect": "deny",
+      "by": [
+        "E-iconv-exit-code"
+      ]
+    },
+    {
+      "rule": "E-iconv-exit-code",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "iconv -f utf-8 -t utf-8 /tmp/a.py"
+      },
+      "expect": "deny",
+      "by": [
+        "E-iconv-exit-code"
+      ]
+    },
+    {
+      "rule": "E-iconv-exit-code",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "iconv -f GBK -t UTF-8 a.csv > b.csv"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-iconv-exit-code",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "file /tmp/a.py"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-pipestatus",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "make 2>&1 | tee /tmp/o; echo rc=${PIPESTATUS[0]}"
+      },
+      "expect": "deny",
+      "by": [
+        "E-pipestatus"
+      ]
+    },
+    {
+      "rule": "E-pipestatus",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "make | tee /tmp/o; echo $PIPESTATUS"
+      },
+      "expect": "deny",
+      "by": [
+        "E-pipestatus"
+      ]
+    },
+    {
+      "rule": "E-pipestatus",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "make | tail -3; echo $pipestatus[1]"
+      },
+      "expect": "allow",
+      "note": "zsh 小写写法"
+    },
+    {
+      "rule": "E-pipestatus",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "ssh prod-server 'make | tail; echo ${PIPESTATUS[0]}'"
+      },
+      "expect": "allow",
+      "note": "远端是 bash"
+    },
+    {
+      "rule": "E-pipestatus",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "grep -rn \"PIPESTATUS\" agent-framework/"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-mutations-manual",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/path/to/your-project/.worktrees/feat-x/mutations/core_service/test_a.tsv",
+        "content": "app/a.py\tx > 0\tx >= 0\ttests/test_a.py::test_b\n"
+      },
+      "expect": "deny",
+      "by": [
+        "E-mutations-manual"
+      ]
+    },
+    {
+      "rule": "E-mutations-manual",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "mutations/test_a.tsv",
+        "old_string": "app/a.py\tx > 0\tx >= 0\ttests/test_a.py::test_b\n",
+        "new_string": "app/a.py\tx > 0\tx == 0\ttests/test_a.py::test_b\n"
+      },
+      "expect": "deny",
+      "by": [
+        "E-mutations-manual"
+      ]
+    },
+    {
+      "rule": "E-mutations-manual",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/path/to/your-project/.worktrees/feat-x/mutations/core_service/test_a.tsv",
+        "old_string": "app/a.py\tx > 0\tx >= 0\ttests/test_a.py::test_b\n",
+        "new_string": ""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-mutations-manual",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/tmp/__test_mut/mutations/sub/test_calc.tsv",
+        "content": "app/a.py\tx > 0\tx >= 0\ttests/test_a.py::test_b\n"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-mutations-manual",
+      "tools": [
+        "Write",
+        "Edit"
+      ],
+      "tool_input": {
+        "file_path": "/path/to/your-project/.worktrees/feat-x/.dispatch/r1-mutations.tsv",
+        "content": "app/a.py\tx > 0\tx >= 0\ttests/test_a.py::test_b\n"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "terminal_send"
+      ],
+      "tool_input": {
+        "terminal_id": "t1",
+        "text": "git push origin main"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ],
+      "note": "DSH 持久终端发送的命令同样按命令拦"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "terminal_send"
+      ],
+      "tool_input": {
+        "terminal_id": "t1",
+        "text": "git status"
+      },
+      "expect": "allow",
+      "note": "DSH 持久终端只读命令"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": "\\git push origin main"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/python agent-framework/scripts/check_decisions.py --wt /tmp/wt; bash agent-framework/scripts/safe-commit.sh /tmp/wt --files a.md -F /tmp/m.txt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-commit-chain-split"
+      ]
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/python agent-framework/scripts/check_decisions.py --wt /tmp/wt && bash agent-framework/scripts/safe-commit.sh /tmp/wt --files a.md -F /tmp/m.txt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-auto-memory",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Add File: /home/dev/.claude/projects/-Users-edy-python-dev-Struct-signals/memory/MEMORY.md\n+# memory\n*** End Patch"
+      },
+      "expect": "deny",
+      "by": [
+        "E-auto-memory"
+      ]
+    },
+    {
+      "rule": "E-auto-memory",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Add File: lessons/ops.md\n+### 2026-10-16：记录\n*** End Patch"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-auto-memory",
+      "tools": [
+        "Write",
+        "Edit",
+        "write",
+        "edit"
+      ],
+      "tool_input": {
+        "file_path": "/home/dev/.claude/projects/-Users-edy-python-dev-Struct-signals/memory/note.md",
+        "content": "note"
+      },
+      "expect": "deny",
+      "by": [
+        "E-auto-memory"
+      ]
+    },
+    {
+      "rule": "E-decision-record-main",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Add File: delivery-records/decisions/2026-10-16-foo-decisions.md\n+# 决策\n*** End Patch"
+      },
+      "expect": "deny",
+      "by": [
+        "E-decision-record-main"
+      ]
+    },
+    {
+      "rule": "E-decision-record-main",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Update File: /tmp/draft.md\n*** Move to: delivery-records/decisions/2026-10-16-foo-decisions.md\n*** End Patch"
+      },
+      "expect": "deny",
+      "by": [
+        "E-decision-record-main"
+      ]
+    },
+    {
+      "rule": "E-decision-record-main",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Add File: /path/to/your-project/.worktrees/feat-x/delivery-records/decisions/2026-10-16-foo-decisions.md\n+# 决策\n*** End Patch"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-decision-record-main",
+      "tools": [
+        "Write",
+        "Edit",
+        "write",
+        "edit"
+      ],
+      "tool_input": {
+        "file_path": "delivery-records/decisions/2026-10-16-bar-decisions.md",
+        "content": "# 决策"
+      },
+      "expect": "deny",
+      "by": [
+        "E-decision-record-main"
+      ]
+    },
+    {
+      "rule": "E-mutations-manual",
+      "tools": [
+        "Write",
+        "Edit",
+        "write",
+        "edit"
+      ],
+      "tool_input": {
+        "file_path": "./mutations/test_foo.tsv",
+        "content": "M1\tapp/a.py\t10\tx\ty\n"
+      },
+      "expect": "deny",
+      "by": [
+        "E-mutations-manual"
+      ]
+    },
+    {
+      "rule": "E-mutations-manual",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Update File: ./mutations/test_foo.tsv\n@@\n+M1\tapp/a.py\t10\tx\ty\n*** End Patch"
+      },
+      "expect": "deny",
+      "by": [
+        "E-mutations-manual"
+      ]
+    },
+    {
+      "rule": "E-mutations-manual",
+      "tools": [
+        "apply_patch"
+      ],
+      "tool_input": {
+        "patch": "*** Begin Patch\n*** Update File: mutations/test_foo.tsv\n@@\n-M1\tapp/a.py\t10\tx\ty\n*** End Patch"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "C-git-push",
+      "tools": [
+        "run_code"
+      ],
+      "tool_input": {
+        "code": "spawnSync(\"git\", [\"push\", \"origin\", \"main\"])"
+      },
+      "expect": "deny",
+      "by": [
+        "C-git-push"
+      ]
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git add app/a.py 2>&1; git commit -F /tmp/m.txt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-commit-chain-split"
+      ]
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git add app/a.py\n\n# commit now\ngit commit -F /tmp/m.txt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-commit-chain-split"
+      ]
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/test-runner.sh . tests/a.py 2>&1;\nbash agent-framework/scripts/safe-commit.sh . --files a.py -F /tmp/m.txt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-commit-chain-split"
+      ]
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/python agent-framework/scripts/standards_check.py .;\n# commit\nbash agent-framework/scripts/safe-commit.sh . --files a.py -F /tmp/m.txt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-commit-chain-split"
+      ]
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/web-field-check.sh .; git commit -F /tmp/m.txt"
+      },
+      "expect": "deny",
+      "by": [
+        "E-commit-chain-split"
+      ]
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "cat agent-framework/scripts/lint-gate.sh; bash agent-framework/scripts/safe-commit.sh . --files a.py -F /tmp/m.txt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": ".venv/bin/python -c \"print('check_decisions.py')\"; bash agent-framework/scripts/safe-commit.sh . --files a.py -F /tmp/m.txt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-commit-chain-split",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/test-runner.sh . tests/a.py && bash agent-framework/scripts/safe-commit.sh . --files a.py -F /tmp/m.txt"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "echo hi | cat > /tmp/out"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stdin-wait",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "ls && cat > /tmp/out"
+      },
+      "expect": "deny",
+      "by": [
+        "E-stdin-wait"
+      ]
+    },
+    {
+      "rule": "E-dispatch-shell-bg",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/batch-dispatch.sh /tmp/t &"
+      },
+      "expect": "deny",
+      "by": [
+        "E-dispatch-shell-bg"
+      ]
+    },
+    {
+      "rule": "E-dispatch-shell-bg",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/dispatch-followup.sh /tmp/t &"
+      },
+      "expect": "deny",
+      "by": [
+        "E-dispatch-shell-bg"
+      ]
+    },
+    {
+      "rule": "E-dispatch-shell-bg",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/dsh-gui-dispatch.sh /tmp/t &"
+      },
+      "expect": "deny",
+      "by": [
+        "E-dispatch-shell-bg"
+      ]
+    },
+    {
+      "rule": "E-dispatch-shell-bg",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/skills/zda/dispatch-cross-model.sh .worktrees/x --again &"
+      },
+      "expect": "deny",
+      "by": [
+        "E-dispatch-shell-bg"
+      ]
+    },
+    {
+      "rule": "E-dispatch-shell-bg",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/batch-dispatch.sh /tmp/t & wait"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git add -u"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-add-all-main"
+      ]
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git add --update"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-add-all-main"
+      ]
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "(cd .worktrees/feat-x && ls) && git add -A"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-add-all-main"
+      ]
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git add -A && cd .worktrees/feat-x"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-add-all-main"
+      ]
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "cd /tmp && git add -A"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-add-all-main"
+      ]
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "cd .worktrees/feat-x && git add -A"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git -C .worktrees/feat-x add -u"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-git-add-all-main",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git add -u app/a.py"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "(cd .worktrees/feat-x && ls) && git switch feat-y"
+      },
+      "expect": "deny",
+      "by": [
+        "E-root-branch-switch"
+      ]
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git switch feat-y && cd .worktrees/feat-x"
+      },
+      "expect": "deny",
+      "by": [
+        "E-root-branch-switch"
+      ]
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "cd /tmp && git switch feat-y"
+      },
+      "expect": "deny",
+      "by": [
+        "E-root-branch-switch"
+      ]
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "cd .worktrees/feat-x && git switch feat-y"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-root-branch-switch",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "(cd .worktrees/feat-x && git switch feat-y)"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-pipestatus",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash -c 'false | true; echo \"${PIPESTATUS[0]}\"'"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-pipestatus",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "python3 -c 'print(\"$PIPESTATUS\")'"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "set +o pipefail; bash agent-framework/scripts/lint-gate.sh . | tail -20"
+      },
+      "expect": "deny",
+      "by": [
+        "E-checker-pipe"
+      ]
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "# set -o pipefail\nbash agent-framework/scripts/lint-gate.sh . | tail -20"
+      },
+      "expect": "deny",
+      "by": [
+        "E-checker-pipe"
+      ]
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "bash agent-framework/scripts/handoff.sh /tmp/wt | tail -20"
+      },
+      "expect": "deny",
+      "by": [
+        "E-checker-pipe"
+      ]
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "pytest --collect-only | wc -l"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "pytest --help | head -20"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-checker-pipe",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "set -euo pipefail; bash agent-framework/scripts/handoff.sh /tmp/wt | tail -20"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stderr-swallow-echo",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "ls /no/such >/dev/null 2>&1 || echo none"
+      },
+      "expect": "deny",
+      "by": [
+        "E-stderr-swallow-echo"
+      ]
+    },
+    {
+      "rule": "E-stderr-swallow-echo",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "python3 -c \"print('2>/dev/null || echo none')\""
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-stderr-swallow-echo",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "python3 -c 's = \"2>/dev/null || echo none\"'"
+      },
+      "expect": "allow"
+    },
+    {
+      "rule": "E-git-theirs",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git checkout --ours app/x.py"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-theirs"
+      ]
+    },
+    {
+      "rule": "E-git-theirs",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git merge -X ours main"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-theirs"
+      ]
+    },
+    {
+      "rule": "E-git-theirs",
+      "tools": [
+        "Bash",
+        "bash",
+        "run_command"
+      ],
+      "tool_input": {
+        "command": "git rebase --strategy-option=ours main"
+      },
+      "expect": "deny",
+      "by": [
+        "E-git-theirs"
+      ]
+    }
+  ]
+}

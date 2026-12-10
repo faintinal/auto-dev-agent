@@ -1,0 +1,49 @@
+{
+  "project_name": "",
+  "framework_root": "",
+  "default_branch": "main",
+  "dirs": {
+    "source": ["src"],
+    "tests": ["tests"],
+    "delivery_records": "delivery-records",
+    "business_knowledge": "docs",
+    "lessons": "lessons",
+    "mutations": "mutations",
+    "backlog": "backlog.md",
+    "project_overlay": ".auto-dev"
+  },
+  "packs": [],
+  "risk": {
+    "label": "关键业务风险",
+    "full_tier_paths": [],
+    "schema_files": []
+  },
+  "gates": {
+    "python_bin": ".venv/bin/python",
+    "lint": "auto",
+    "standards": "auto",
+    "coverage": "auto",
+    "mutation": "auto",
+    "web_fields": "off",
+    "custom_commands": {
+      "test": "",
+      "lint": "",
+      "typecheck": ""
+    }
+  },
+  "models": {
+    "mode": "native",
+    "strong": "",
+    "fast": "",
+    "cross_model": {
+      "strategy": "auto",
+      "bridge": "off",
+      "bridge_url": "",
+      "bridge_model": ""
+    }
+  },
+  "guard": {
+    "extra_rules_dirs": [".auto-dev/guard/rules"],
+    "extra_cases_files": [".auto-dev/guard/tests/cases.json"]
+  }
+}
