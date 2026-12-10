@@ -15,7 +15,7 @@ import sys
 
 ADAPTER_DIR = os.path.dirname(os.path.abspath(__file__))
 FRAMEWORK_DIR = os.path.dirname(os.path.dirname(ADAPTER_DIR))
-GUARD_PATH = os.path.join(FRAMEWORK_DIR, "guard", "guard.py")
+GUARD_PATH = os.path.join(FRAMEWORK_DIR, "core", "guard", "guard.py")
 
 
 def _load_guard():
@@ -135,7 +135,10 @@ def main() -> int:
             abs_file = file_path if os.path.isabs(file_path) or not cwd else os.path.join(cwd, file_path)
             candidates.append(os.path.dirname(abs_file))
 
-        project_root = _find_project_root(candidates, guard.PROJECT_RULES_SUBPATH)
+        project_root = (
+            _find_project_root(candidates, guard.PROJECT_RULES_SUBPATH)
+            or _find_project_root(candidates, getattr(guard, "LEGACY_PROJECT_RULES_SUBPATH", "agent-framework/guard/rules"))
+        )
         if project_root:
             os.environ["CLAUDE_PROJECT_DIR"] = project_root
             resolved_cwd = project_root

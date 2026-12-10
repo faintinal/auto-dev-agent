@@ -15,7 +15,7 @@ import sys
 
 ADAPTER_DIR = os.path.dirname(os.path.abspath(__file__))
 FRAMEWORK_DIR = os.path.dirname(os.path.dirname(ADAPTER_DIR))
-CHECKER_PATH = os.path.join(FRAMEWORK_DIR, "scripts", "reply-language-check.py")
+CHECKER_PATH = os.path.join(FRAMEWORK_DIR, "core", "scripts", "reply-language-check.py")
 
 
 def _noop() -> int:
