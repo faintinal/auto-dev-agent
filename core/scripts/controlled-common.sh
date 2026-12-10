@@ -200,9 +200,18 @@ pytest_randomly_seed() {
 }
 
 project_python() {
-  local common py
-  common="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --path-format=absolute --git-common-dir)" || return 2
-  py="$(dirname "${common}")/.venv/bin/python"
-  [[ -x "${py}" ]] || { echo "ERROR: 找不到项目解释器 ${py}" >&2; return 2; }
-  printf '%s\n' "${py}"
+  local probe common py
+  for probe in "${1:-}" "${AUTO_DEV_PROJECT_DIR:-}" "${PWD}" "$(dirname "${BASH_SOURCE[0]}")"; do
+    [[ -n "${probe}" && -e "${probe}" ]] || continue
+    [[ -d "${probe}" ]] || probe="$(dirname "${probe}")"
+    common="$(git -C "${probe}" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+    [[ -n "${common}" ]] || continue
+    py="$(dirname "${common}")/.venv/bin/python"
+    if [[ -x "${py}" ]]; then
+      printf '%s\n' "${py}"
+      return 0
+    fi
+  done
+  echo "ERROR: 找不到项目解释器 .venv/bin/python（请先在目标项目根目录初始化虚拟环境）" >&2
+  return 2
 }

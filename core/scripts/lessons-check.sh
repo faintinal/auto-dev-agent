@@ -23,7 +23,7 @@ set -euo pipefail
 # 脚本物理只存在主 repo（agent-framework/ 不进旧稀疏工作区时）——
 # 用 git rev-parse --show-toplevel 会随调用时 cwd 漂移解析到 wt，改锚定脚本自身路径规避这条已知坑
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || cd "$SCRIPT_DIR/../.." && pwd)"
 
 TOTAL=0
 PER_FILE=""

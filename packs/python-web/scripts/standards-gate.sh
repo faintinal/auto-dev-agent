@@ -45,10 +45,11 @@ git -C "$FEAT_WT" rev-parse --git-common-dir >/dev/null 2>&1 || {
   echo "ERROR: not a git worktree: $FEAT_WT" >&2; exit 2; }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PYTHON_BIN="$(project_python)" || exit 2
+CORE_SCRIPTS_DIR="$(cd "${SCRIPT_DIR}/../../../core/scripts" && pwd)"
+PYTHON_BIN="$(project_python "${FEAT_WT}")" || exit 2
 [[ -x "$PYTHON_BIN" ]] || { echo "ERROR: python not found: $PYTHON_BIN" >&2; exit 2; }
 # shellcheck source=controlled-common.sh
-source "$(cd "${SCRIPT_DIR}/../../../core/scripts" && pwd)/controlled-common.sh"
+source "${CORE_SCRIPTS_DIR}/controlled-common.sh"
 GATE_MODE="diff"
 [[ -z "${FILES_ARG}" ]] || GATE_MODE=files
 
@@ -92,7 +93,7 @@ fi
 
 : >"${LOG}"
 trap archive_log EXIT
-CRITERIA_VERSION="$(report_criteria_version "${SCRIPT_DIR}/standards-gate.sh" "${SCRIPT_DIR}/standards_check.py" "${SCRIPT_DIR}/accepted_debt.py")"
+CRITERIA_VERSION="$(report_criteria_version "${SCRIPT_DIR}/standards-gate.sh" "${SCRIPT_DIR}/standards_check.py" "${CORE_SCRIPTS_DIR}/accepted_debt.py")"
 printf '%s\n' "$CRITERIA_VERSION"
 set +e
 "$PYTHON_BIN" "$SCRIPT_DIR/standards_check.py" "${CHECK_ARGS[@]}" >"$LOG" 2>&1
@@ -132,7 +133,7 @@ fi
 
 if [[ "$CHECK_EXIT" -eq 3 && -z "${FILES_ARG}" ]]; then
   set +e
-  DEBT_OUT=$("$PYTHON_BIN" "$SCRIPT_DIR/accepted_debt.py" "$FEAT_WT" standards "$LOG" 2>&1)
+  DEBT_OUT=$("$PYTHON_BIN" "$CORE_SCRIPTS_DIR/accepted_debt.py" "$FEAT_WT" standards "$LOG" 2>&1)
   DEBT_EXIT=$?
   set -e
   printf '%s\n' "$DEBT_OUT"

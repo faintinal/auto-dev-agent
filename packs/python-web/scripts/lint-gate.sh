@@ -62,11 +62,12 @@ MYPY_BIN=$(command -v mypy || true)
 [[ -n "$MYPY_BIN" ]] || { echo "ERROR: mypy not found in PATH（uv tool install mypy==2.4.0）" >&2; exit 2; }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PYTHON_BIN="$(project_python)" || exit 2
+CORE_SCRIPTS_DIR="$(cd "${SCRIPT_DIR}/../../../core/scripts" && pwd)"
+PYTHON_BIN="$(project_python "${FEAT_WT}")" || exit 2
 [[ -x "$PYTHON_BIN" ]] || { echo "ERROR: python not found: $PYTHON_BIN" >&2; exit 2; }
 # shellcheck source=controlled-common.sh
-source "$(cd "${SCRIPT_DIR}/../../../core/scripts" && pwd)/controlled-common.sh"
-CRITERIA_VERSION="$(report_criteria_version "${SCRIPT_DIR}/lint-gate.sh" "${SCRIPT_DIR}/accepted_debt.py" "${SCRIPT_DIR}/lint-mypy.ini"; echo "ruff 版本: $("$RUFF_BIN" --version)"; echo "mypy 版本: $("$MYPY_BIN" --version)")"
+source "${CORE_SCRIPTS_DIR}/controlled-common.sh"
+CRITERIA_VERSION="$(report_criteria_version "${SCRIPT_DIR}/lint-gate.sh" "${CORE_SCRIPTS_DIR}/accepted_debt.py" "${SCRIPT_DIR}/lint-mypy.ini"; echo "ruff 版本: $("$RUFF_BIN" --version)"; echo "mypy 版本: $("$MYPY_BIN" --version)")"
 
 WT_NAME=$(basename "$FEAT_WT")
 LATEST_LOG="/tmp/lint-gate-${WT_NAME}.log"
@@ -103,7 +104,9 @@ import sys
 import tomllib
 from collections import Counter
 
+from pathlib import Path
 wt, base, script_dir = sys.argv[1], sys.argv[2], sys.argv[3]
+sys.path.insert(0, str(Path(script_dir).resolve().parents[2] / "core" / "scripts"))
 sys.path.insert(0, script_dir)
 from accepted_debt import APPROVED, ITEM_RE, find_acceptance, known_cost_items
 from pathlib import Path
@@ -456,7 +459,7 @@ N_BLOCKING=$(printf '%s' "$BLOCKING" | grep -c . || true)
 
 if [[ -z "${FILES_ARG}" ]]; then
   set +e
-  DEBT_OUT=$("$PYTHON_BIN" "$SCRIPT_DIR/accepted_debt.py" "$PWD" lint "$LOG" 2>&1)
+  DEBT_OUT=$("$PYTHON_BIN" "$CORE_SCRIPTS_DIR/accepted_debt.py" "$PWD" lint "$LOG" 2>&1)
   DEBT_EXIT=$?
   set -e
   printf '%s\n' "$DEBT_OUT" | tee -a "$LOG"
